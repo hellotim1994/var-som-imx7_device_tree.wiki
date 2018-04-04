@@ -63,24 +63,6 @@
 			>;
 		};
 			      
-		pinctrl_uart2: uart2grp {
- 		     	fsl,pins = <			        
-				MX7D_PAD_LCD_CLK__UART2_DCE_RX 		0x79
-				MX7D_PAD_LCD_ENABLE__UART2_DCE_TX	0x79
-				MX7D_PAD_LCD_HSYNC__UART2_DCE_RTS	0x79
-				MX7D_PAD_LCD_VSYNC__UART2_DCE_CTS	0x79
- 			>;
- 		};
-
-	      	pinctrl_uart3: uart3grp {
- 		     	fsl,pins = <			        
-				MX7D_PAD_UART3_RTS_B__UART3_DCE_RTS	0x79
-				MX7D_PAD_UART3_CTS_B__UART3_DCE_CTS	0x79
-				MX7D_PAD_UART3_TX_DATA__UART3_DCE_TX	0x79
-				MX7D_PAD_UART3_RX_DATA__UART3_DCE_RX	0x79
- 			>;
- 		};
-
 		pinctrl_uart4: uart4grp {
  		     	fsl,pins = <			        
 				MX7D_PAD_SAI2_TX_SYNC__UART4_DCE_RX	0x79
@@ -124,24 +106,6 @@
 	no-1-8-v;
 	bus-width = <8>;
 	non-removable;
-	status = "okay";
-};
-
-&uart2 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_uart2>;
-	assigned-clocks = <&clks IMX7D_UART2_ROOT_SRC>;
- 	assigned-clock-parents = <&clks IMX7D_PLL_SYS_MAIN_240M_CLK>;
- 	/* fsl,uart-has-rtscts; */
-	status = "okay";
-};
-
-&uart3 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_uart3>;
-	assigned-clocks = <&clks IMX7D_UART3_ROOT_SRC>;
- 	assigned-clock-parents = <&clks IMX7D_PLL_SYS_MAIN_240M_CLK>;
- 	/* fsl,uart-has-rtscts; */
 	status = "okay";
 };
 
